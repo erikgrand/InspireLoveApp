@@ -1,0 +1,14 @@
+# Gradle / Kotlin caches and build output
+.gradle/
+.kotlin/
+build/
+/local.properties
+
+# IDEs
+.idea/
+*.iml
+.DS_Store
+xcuserdata/
+
+# Release signing: never commit these
+/keystore.properties
