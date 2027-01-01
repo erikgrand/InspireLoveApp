@@ -23,7 +23,8 @@ class NavController(initialScreen: Screen) {
     fun navigateBack(){
         if(backStack.isNotEmpty()) {
             _currentScreen.update { backStack.last() }
-            backStack.removeLast()
+            // Not removeLast(): on Android that compiles to a Java method that only exists on Android 15+.
+            backStack.removeAt(backStack.lastIndex)
         }
     }
 
