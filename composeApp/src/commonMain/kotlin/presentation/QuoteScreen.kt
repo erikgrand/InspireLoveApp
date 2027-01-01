@@ -9,11 +9,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.IconButton
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -31,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import inspirelove.composeapp.generated.resources.Res
 import inspirelove.composeapp.generated.resources.baseline_info_24
+import inspirelove.composeapp.generated.resources.baseline_share_24
 import inspirelove.composeapp.generated.resources.inspire_love_app_icon_heart
 import inspirelove.composeapp.generated.resources.quote_background
 import navigation.NavController
@@ -46,6 +52,7 @@ fun QuoteScreen(
 ) {
     val txt = remember { mutableStateListOf<String>() }
     val txtIndex = remember { mutableStateOf(0) }
+    val shareText = rememberShareText()
 
     LaunchedEffect(Unit) {
         txt.clear()
@@ -65,7 +72,11 @@ fun QuoteScreen(
                 contentScale = ContentScale.FillBounds
             )
             Row(
-                modifier = Modifier.fillMaxWidth().background(Color(0xFFCDE5FF)).padding(10.dp),
+                modifier = Modifier.fillMaxWidth()
+                    .background(Color(0xFFCDE5FF))
+                    // Android 15+ draws edge-to-edge: keep the header below the status bar / notch.
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
+                    .padding(10.dp),
                 horizontalArrangement = Arrangement.Start,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -84,9 +95,15 @@ fun QuoteScreen(
                         contentDescription = "Info"
                     )
                 }
+                IconButton(onClick = { shareText(txt.getOrNull(txtIndex.value) ?: "Inspire Love") }) {
+                    Image(
+                        painter = painterResource(Res.drawable.baseline_share_24),
+                        contentDescription = "Share"
+                    )
+                }
             }
             Column(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
