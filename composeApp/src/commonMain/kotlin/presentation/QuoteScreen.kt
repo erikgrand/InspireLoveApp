@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import inspirelove.composeapp.generated.resources.Res
 import inspirelove.composeapp.generated.resources.baseline_info_24
+import inspirelove.composeapp.generated.resources.baseline_share_24
 import inspirelove.composeapp.generated.resources.inspire_love_app_icon_heart
 import inspirelove.composeapp.generated.resources.quote_background
 import navigation.NavController
@@ -51,6 +52,7 @@ fun QuoteScreen(
 ) {
     val txt = remember { mutableStateListOf<String>() }
     val txtIndex = remember { mutableStateOf(0) }
+    val shareText = rememberShareText()
 
     LaunchedEffect(Unit) {
         txt.clear()
@@ -91,6 +93,12 @@ fun QuoteScreen(
                     Image(
                         painter = painterResource(Res.drawable.baseline_info_24),
                         contentDescription = "Info"
+                    )
+                }
+                IconButton(onClick = { shareText(txt.getOrNull(txtIndex.value) ?: "Inspire Love") }) {
+                    Image(
+                        painter = painterResource(Res.drawable.baseline_share_24),
+                        contentDescription = "Share"
                     )
                 }
             }
