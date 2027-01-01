@@ -6,6 +6,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -44,8 +48,11 @@ fun InfoScreen(
     val uriHandler = LocalUriHandler.current
     if (visible) {
         Scaffold(
+            // Android 15+ draws edge-to-edge: keep the bar and content clear of the system bars.
+            contentWindowInsets = WindowInsets.safeDrawing,
             topBar = {
                 TopAppBar(
+                    windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
                     backgroundColor = Color(0xFFCDE5FF)
                 ) {
                     IconButton(onClick = { navController.navigateBack() }) {
@@ -66,10 +73,11 @@ fun InfoScreen(
                 }
             }
         )
-        {
+        { innerPadding ->
             Column(
                 modifier = Modifier.fillMaxSize()
                     .background(Color(0xFFCDE5FF))
+                    .padding(innerPadding)
                     .verticalScroll(rememberScrollState())
                     .padding(top = 24.dp),
                 verticalArrangement = Arrangement.Top,
