@@ -47,6 +47,8 @@ fun InfoScreen(
 ) {
     val uriHandler = LocalUriHandler.current
     if (visible) {
+        // System back returns to the quote instead of closing the app.
+        PlatformBackHandler { navController.navigateBack() }
         Scaffold(
             // Android 15+ draws edge-to-edge: keep the bar and content clear of the system bars.
             contentWindowInsets = WindowInsets.safeDrawing,
@@ -58,7 +60,7 @@ fun InfoScreen(
                     IconButton(onClick = { navController.navigateBack() }) {
                         Image(
                             painter = painterResource(Res.drawable.ic_arrow_back),
-                            contentDescription = "Favorite"
+                            contentDescription = "Back"
                         )
                     }
                     Spacer(Modifier.width(15.dp))
