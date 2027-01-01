@@ -51,11 +51,13 @@ android {
     sourceSets["main"].resources.srcDirs("src/commonMain/resources")
 
     defaultConfig {
-        applicationId = "org.lovefoundation.inspirelove"
+        // Play Store ID of the live listing. (The Kotlin package/namespace is org.lovefoundation.inspirelove.)
+        applicationId = "org.thelovefoundation.inspirelove"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "1.0"
+        // Must be higher than the last uploaded bundle (3 / "3.0").
+        versionCode = 4
+        versionName = "3.0.1"
     }
     packaging {
         resources {
